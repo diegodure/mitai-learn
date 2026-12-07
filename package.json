@@ -7,7 +7,11 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "audio": ".venv/bin/python scripts/generate_audio.py",
+    "audio:force": ".venv/bin/python scripts/generate_audio.py --force",
+    "audio:tania": ".venv/bin/python scripts/generate_audio.py --voice tania",
+    "audio:mario": ".venv/bin/python scripts/generate_audio.py --voice mario"
   },
   "dependencies": {
     "@dnd-kit/core": "^6.3.1",

@@ -1,6 +1,8 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 
+export type VoiceName = 'tania' | 'mario';
+
 interface GameState {
   // Datos del niño
   stars: number;
@@ -12,6 +14,9 @@ interface GameState {
   currentScreenTime: number;
   isDyslexicFont: boolean;
   isDarkMode: boolean;
+  soundEnabled: boolean;
+  voiceEnabled: boolean;
+  voiceName: VoiceName;
   
   // Acciones
   addStars: (amount: number) => void;
@@ -23,6 +28,9 @@ interface GameState {
   resetScreenTime: () => void;
   toggleDyslexicFont: () => void;
   toggleDarkMode: () => void;
+  toggleSound: () => void;
+  toggleVoice: () => void;
+  setVoiceName: (voice: VoiceName) => void;
 }
 
 export const useGameStore = create<GameState>()(
@@ -35,6 +43,9 @@ export const useGameStore = create<GameState>()(
       currentScreenTime: 0,
       isDyslexicFont: false,
       isDarkMode: false,
+      soundEnabled: true,
+      voiceEnabled: true,
+      voiceName: 'tania',
 
       addStars: (amount) => set((state) => ({ stars: state.stars + amount })),
       spendStars: (amount) => set((state) => ({ 
@@ -55,6 +66,13 @@ export const useGameStore = create<GameState>()(
       toggleDarkMode: () => set((state) => ({ 
         isDarkMode: !state.isDarkMode 
       })),
+      toggleSound: () => set((state) => ({ 
+        soundEnabled: !state.soundEnabled 
+      })),
+      toggleVoice: () => set((state) => ({ 
+        voiceEnabled: !state.voiceEnabled 
+      })),
+      setVoiceName: (voice) => set({ voiceName: voice }),
     }),
     {
       name: 'mitai-storage', // Nombre de la clave en localStorage

@@ -1,25 +1,36 @@
 import { useDroppable } from '@dnd-kit/core';
+import { type ReactNode } from 'react';
 
 interface ContenedorProps {
   id: string;
-  children: React.ReactNode;
+  children: ReactNode;
   isOver: boolean;
-  color?: 'red' | 'green' | 'gray' | 'blue' | 'brown';
+  color?: 'red' | 'green' | 'gray' | 'blue' | 'brown' | 'yellow';
   size?: 'small' | 'medium' | 'large';
-  shape?: 'circle' | 'ground'; // <-- Nueva propiedad
+  shape?: 'circle' | 'ground';
+  label?: string;
+  onClick?: () => void;
 }
 
-export const Contenedor = ({ 
-  id, children, isOver, color = 'gray', size = 'medium', shape = 'circle'
+export const Contenedor = ({
+  id,
+  children,
+  isOver,
+  color = 'gray',
+  size = 'medium',
+  shape = 'circle',
+  label,
+  onClick,
 }: ContenedorProps) => {
   const { setNodeRef } = useDroppable({ id });
 
   const colorMap = {
-    red: { bg: 'bg-red-100', border: 'border-red-300', text: 'text-red-600' },
-    green: { bg: 'bg-green-100', border: 'border-green-300', text: 'text-green-600' },
-    blue: { bg: 'bg-blue-100', border: 'border-blue-300', text: 'text-blue-600' },
-    brown: { bg: 'bg-amber-100', border: 'border-amber-300', text: 'text-amber-600' },
-    gray: { bg: 'bg-gray-100', border: 'border-gray-300', text: 'text-gray-600' },
+    red: { bg: 'bg-red-100', border: 'border-red-300' },
+    green: { bg: 'bg-green-100', border: 'border-green-300' },
+    blue: { bg: 'bg-blue-100', border: 'border-blue-300' },
+    brown: { bg: 'bg-amber-100', border: 'border-amber-300' },
+    yellow: { bg: 'bg-yellow-100', border: 'border-yellow-300' },
+    gray: { bg: 'bg-gray-100', border: 'border-gray-300' },
   };
 
   const sizeMap = {
@@ -28,37 +39,57 @@ export const Contenedor = ({
     large: 'w-64 h-64',
   };
 
-  const theme = colorMap[color] || colorMap.gray;
-  const sizeClass = sizeMap[size] || sizeMap.medium;
+  const theme = colorMap[color] ?? colorMap.gray;
+  const sizeClass = sizeMap[size] ?? sizeMap.medium;
 
-  // Si es 'ground', renderizamos un rectángulo verde con pasto
   if (shape === 'ground') {
     return (
       <div
         ref={setNodeRef}
+        role="button"
+        tabIndex={0}
+        aria-label={label}
+        onClick={onClick}
+        onKeyDown={(event) => {
+          if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            onClick?.();
+          }
+        }}
         className={`
-          w-64 h-32 rounded-2xl border-b-8 border-green-600 flex items-end justify-center pb-2 transition-all
-          bg-green-300 relative overflow-hidden
-          ${isOver ? 'scale-105 shadow-lg border-green-700' : ''}
+          w-64 h-32 rounded-2xl border-b-8 border-green-600 flex items-end justify-center pb-2
+          transition-all bg-green-300 dark:bg-green-800 relative overflow-hidden cursor-pointer
+          ${isOver ? 'scale-105 shadow-lg border-green-700 ring-4 ring-green-300' : ''}
         `}
       >
-        {/* Textura de pasto simple */}
-        <div className="absolute bottom-0 w-full h-8 bg-green-400 opacity-50"></div>
+        <div className="absolute bottom-0 w-full h-8 bg-green-400 opacity-50" />
         <div className="flex flex-wrap gap-1 justify-center items-center z-10">
           {children}
         </div>
-        <span className="absolute bottom-1 text-3xl text-green-700">🌱🌱🌱</span>
+        <span className="absolute bottom-1 text-3xl text-green-700" aria-hidden="true">
+          🌱🌱🌱
+        </span>
       </div>
     );
   }
 
-  // Renderizado por defecto (círculo)
   return (
     <div
       ref={setNodeRef}
+      role="button"
+      tabIndex={0}
+      aria-label={label}
+      onClick={onClick}
+      onKeyDown={(event) => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          onClick?.();
+        }
+      }}
       className={`
-        ${sizeClass} rounded-full border-4 border-dashed flex items-center justify-center transition-all
-        ${isOver ? 'scale-105 border-4 shadow-lg' : ''}
+        ${sizeClass} rounded-full border-4 border-dashed flex items-center justify-center
+        transition-all cursor-pointer
+        ${isOver ? 'scale-105 shadow-lg ring-4 ring-amber-300' : ''}
         ${theme.bg} ${theme.border}
       `}
     >

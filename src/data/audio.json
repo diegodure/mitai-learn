@@ -1,0 +1,101 @@
+{
+  "voices": {
+    "tania": "es-PY-TaniaNeural",
+    "mario": "es-PY-MarioNeural"
+  },
+  "rate": "+0%",
+  "pitch": "+0Hz",
+  "lines": {
+    "menu.cuentos": "Cuenta Cuentos",
+    "menu.puzzle": "Rompecabezas",
+    "voz.prueba": "Hola. Soy tu voz amiga. Vamos a jugar y aprender juntos.",
+
+    "contar.1": "Arrastra dos manzanas al canasto.",
+    "contar.2": "Ahora, arrastra tres manzanas al canasto.",
+    "contar.3": "¡Muy bien! Ahora arrastra cuatro manzanas.",
+
+    "colores.1": "Pon las manzanas rojas con las rojas y las verdes con las verdes.",
+    "colores.2": "¡Genial! Clasifica estas frutas por color.",
+    "colores.3": "Ahora hay tres colores. ¡Tú puedes!",
+
+    "tamanos.1": "Pon las manzanas grandes con las grandes y las pequeñas con las pequeñas.",
+    "tamanos.2": "¡Bien! Ahora también hay manzanas medianas.",
+    "tamanos.3": "Última ronda. Ordena todas las manzanas por tamaño.",
+
+    "podridas.1": "Ayúdame a separar las manzanas frescas de las que ya no están frescas.",
+    "podridas.2": "¡Muy bien! Ahora hay más manzanas para separar.",
+    "podridas.3": "Última ronda. ¡Gracias por ayudar a cuidar la comida!",
+
+    "arbol.1": "El árbol está arriba. Lleva las manzanas al suelo.",
+    "arbol.2": "¡Bien! Ahora caen más manzanas.",
+    "arbol.3": "Última ronda. Lleva todas las manzanas al suelo.",
+
+    "animal.leon": "Toca el león. En guaraní: leõ.",
+    "animal.perro": "Toca el perro. En guaraní: jagua.",
+    "animal.gato": "Toca el gato. En guaraní: mbarakaja.",
+    "animal.vaca": "Toca la vaca. En guaraní: vaka.",
+    "animal.pajaro": "Toca el pájaro. En guaraní: guyra.",
+    "animal.tortuga": "Toca la tortuga. En guaraní: karumbe.",
+    "animal.mono": "Toca el mono. En guaraní: ka'i.",
+
+    "fx.praise.0": "¡Muy bien!",
+    "fx.praise.1": "¡Excelente!",
+    "fx.praise.2": "¡Genial!",
+    "fx.praise.3": "¡Lo hiciste!",
+    "fx.praise.4": "¡Qué bien!",
+    "fx.casi": "Casi. Mira bien y prueba otra vez.",
+    "fx.prueba": "Casi. Prueba otra vez.",
+    "fx.ronda": "¡Ronda completada!",
+    "fx.fin": "¡Lo lograste! ¡Muy bien! Gracias por jugar conmigo.",
+    "fx.numero.1": "¡Uno!",
+    "fx.numero.2": "¡Dos!",
+    "fx.numero.3": "¡Tres!",
+    "fx.numero.4": "¡Cuatro!",
+    "fx.numero.5": "¡Cinco!",
+    "fx.numero.6": "¡Seis!",
+    "fx.es.leon": "¡Muy bien! Es el león.",
+    "fx.es.perro": "¡Muy bien! Es el perro.",
+    "fx.es.gato": "¡Muy bien! Es el gato.",
+    "fx.es.vaca": "¡Muy bien! Es la vaca.",
+    "fx.es.pajaro": "¡Muy bien! Es el pájaro.",
+    "fx.es.tortuga": "¡Muy bien! Es la tortuga.",
+    "fx.es.mono": "¡Muy bien! Es el mono.",
+
+    "cuentos.elige": "Elige un cuento para escuchar.",
+    "cuentos.escuchar": "Escuchar de nuevo",
+    "cuentos.siguiente": "Siguiente",
+    "cuentos.atras": "Atrás",
+    "cuentos.finTitulo": "¡Cuento terminado!",
+    "cuentos.fin": "¡Qué lindo cuento! Gracias por escuchar conmigo.",
+
+    "cuento.merienda.title": "Karu comparte su merienda",
+    "cuento.merienda.0": "En la orilla del río, el carpincho Karu prepara su merienda. Mba'éichapa, amiguito.",
+    "cuento.merienda.1": "Llega el pajarito Guyra. Buscó semillas todo el día y está cansado.",
+    "cuento.merienda.2": "Karu ve a su amigo y comparte sus frutas sin dudar.",
+    "cuento.merienda.3": "Guyra canta contento: ¡aguyje, Karu! Gracias por compartir.",
+    "cuento.merienda.4": "Juntos meriendan mirando el río. Compartir hace amistad.",
+    "cuento.merienda.5": "Cuando compartimos, todos somos más felices.",
+
+    "cuento.rio.title": "La flor y el río limpio",
+    "cuento.rio.0": "La tardecita llega al río. Yvoty, la flor, saluda al agua que corre.",
+    "cuento.rio.1": "De pronto, una bolsita olvidada flota entre las piedras.",
+    "cuento.rio.2": "El sapo Kururu y la tortuga Karumbe se acercan a mirar.",
+    "cuento.rio.3": "Entre los dos sacan la bolsita y la llevan a la orilla.",
+    "cuento.rio.4": "El agua vuelve a brillar y los peces nadan felices.",
+    "cuento.rio.5": "Cuidar el río es cuidar a quienes viven en él.",
+
+    "cuento.nido.title": "El nido de los pajaritos",
+    "cuento.nido.0": "Dos pajaritos quieren armar un nido en el árbol.",
+    "cuento.nido.1": "Traen ramitas, pero el viento las desparrama.",
+    "cuento.nido.2": "La tortuga Karumbe les enseña a acomodar las ramas despacio.",
+    "cuento.nido.3": "Con paciencia y ayuda, el nido queda tibio y firme.",
+    "cuento.nido.4": "Al anochecer, los pajaritos duermen juntitos.",
+    "cuento.nido.5": "Cuando ayudamos y tenemos paciencia, todo sale mejor.",
+
+    "puzzle.instr": "Toca dos piezas para cambiarlas de lugar y arma el dibujo.",
+    "puzzle.ver": "Ver el dibujo",
+    "puzzle.ocultar": "Ocultar el dibujo",
+    "puzzle.bien": "¡Bien! Esa pieza está en su lugar.",
+    "puzzle.win": "¡Armaste el dibujo! ¡Qué bien!"
+  }
+}

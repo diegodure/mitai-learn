@@ -1,79 +1,125 @@
-// Interfaz para las voces
 export interface SpeechOptions {
   text: string;
-  lang?: string; // 'es-PY' para español paraguayo, o 'gn' para guaraní (si está disponible)
-  rate?: number; // Velocidad (0.1 a 10)
-  pitch?: number; // Tono (0 a 2)
-  volume?: number; // Volumen (0 a 1)
+  lang?: string;
+  rate?: number;
+  pitch?: number;
+  volume?: number;
 }
 
-export const speechService = {
-  speak: (options: SpeechOptions) => {
-    if (!('speechSynthesis' in window)) {
-      console.warn('❌ Tu navegador no soporta síntesis de voz.');
+let cachedVoices: SpeechSynthesisVoice[] = [];
+let listenerAttached = false;
+let enabled = true;
+
+const isSupported = () =>
+  typeof window !== 'undefined' && 'speechSynthesis' in window;
+
+const refreshVoices = () => {
+  if (!isSupported()) return;
+  const voices = window.speechSynthesis.getVoices();
+  if (voices.length > 0) cachedVoices = voices;
+};
+
+const ensureVoices = () => {
+  if (!isSupported()) return;
+  refreshVoices();
+  if (!listenerAttached) {
+    listenerAttached = true;
+    window.speechSynthesis.addEventListener('voiceschanged', refreshVoices);
+  }
+};
+
+const scoreVoice = (voice: SpeechSynthesisVoice): number => {
+  const lang = voice.lang.toLowerCase();
+  const name = voice.name.toLowerCase();
+
+  let score = 0;
+  if (lang === 'es-py') score += 60;
+  else if (lang.includes('419')) score += 50;
+  else if (lang.startsWith('es-ar')) score += 45;
+  else if (lang.startsWith('es-mx')) score += 40;
+  else if (lang.startsWith('es-us')) score += 35;
+  else if (lang.startsWith('es') && lang !== 'es-es') score += 25;
+  else if (lang.startsWith('es')) score += 10;
+  else return -1;
+
+  if (name.includes('natural') || name.includes('neural')) score += 20;
+  if (name.includes('google')) score += 15;
+  if (name.includes('microsoft')) score += 12;
+  if (name.includes('female') || name.includes('mujer')) score += 3;
+  if (voice.localService) score += 2;
+
+  return score;
+};
+
+const pickVoice = (): SpeechSynthesisVoice | null => {
+  if (cachedVoices.length === 0) refreshVoices();
+  const ranked = cachedVoices
+    .map((voice) => ({ voice, score: scoreVoice(voice) }))
+    .filter((entry) => entry.score >= 0)
+    .sort((a, b) => b.score - a.score);
+  return ranked[0]?.voice ?? null;
+};
+
+const speak = (options: SpeechOptions): Promise<void> =>
+  new Promise((resolve) => {
+    if (!enabled || !isSupported()) {
+      resolve();
       return;
     }
 
-    window.speechSynthesis.cancel();
+    ensureVoices();
+    const synth = window.speechSynthesis;
+    synth.cancel();
 
     const utterance = new SpeechSynthesisUtterance(options.text);
-    
-    // Forzamos un lang genérico para que el navegador sepa que es español
-    utterance.lang = options.lang || 'es-ES'; 
-    utterance.rate = options.rate ?? 0.9;
-    utterance.pitch = options.pitch ?? 1.2;
+    utterance.lang = options.lang ?? 'es-PY';
+    utterance.rate = options.rate ?? 0.97;
+    utterance.pitch = options.pitch ?? 1;
     utterance.volume = options.volume ?? 1;
 
-    const speakWithVoice = () => {
-      const voices = window.speechSynthesis.getVoices();
-      const spanishVoices = voices.filter(v => v.lang.startsWith('es'));
-      
-      console.log('🎙️ Voces en español encontradas:', spanishVoices.map(v => `${v.name} (${v.lang})`));
+    const voice = pickVoice();
+    if (voice) utterance.voice = voice;
 
-      // 1. Intentar encontrar una voz de Latinoamérica (es-419, es-MX, es-US, etc.)
-      const latinVoice = spanishVoices.find(v => 
-        v.lang.includes('419') || 
-        v.lang.includes('MX') || 
-        v.lang.includes('US') || 
-        v.lang.includes('AR') || 
-        v.lang.includes('PY')
-      );
-
-      // 2. Si no hay latina, usar cualquier español que NO sea de España (es-ES)
-      const anySpanishNotSpain = spanishVoices.find(v => v.lang !== 'es-ES');
-
-      // 3. Si no queda otra, usar la voz de España
-      const fallbackVoice = spanishVoices.find(v => v.lang === 'es-ES') || spanishVoices[0];
-
-      const selectedVoice = latinVoice || anySpanishNotSpain || fallbackVoice;
-
-      if (selectedVoice) {
-        utterance.voice = selectedVoice;
-        console.log('✅ Voz seleccionada:', selectedVoice.name, `(${selectedVoice.lang})`);
-      } else {
-        console.warn('⚠️ No se encontró ninguna voz en español.');
-      }
-      
-      utterance.onstart = () => console.log('▶️ Audio iniciado');
-      utterance.onend = () => console.log('⏹️ Audio terminado');
-      utterance.onerror = (e) => console.error('❌ Error de audio:', e);
-
-      window.speechSynthesis.speak(utterance);
+    let done = false;
+    const finish = () => {
+      if (done) return;
+      done = true;
+      resolve();
     };
 
-    if (window.speechSynthesis.getVoices().length > 0) {
-      speakWithVoice();
-    } else {
-      console.log('⏳ Esperando a que carguen las voces...');
-      window.speechSynthesis.onvoiceschanged = () => {
-        speakWithVoice();
-        window.speechSynthesis.onvoiceschanged = null;
-      };
-    }
-  },
-  stop: () => {
-    if ('speechSynthesis' in window) {
-      window.speechSynthesis.cancel();
-    }
-  }
+    const timer = setTimeout(
+      finish,
+      Math.min(15000, 2000 + options.text.length * 90)
+    );
+    utterance.onend = () => {
+      clearTimeout(timer);
+      finish();
+    };
+    utterance.onerror = () => {
+      clearTimeout(timer);
+      finish();
+    };
+
+    synth.speak(utterance);
+  });
+
+const stop = () => {
+  if (isSupported()) window.speechSynthesis.cancel();
+};
+
+const setEnabled = (value: boolean) => {
+  enabled = value;
+  if (!value) stop();
+};
+
+const warmUp = () => {
+  ensureVoices();
+};
+
+export const speechService = {
+  speak,
+  stop,
+  setEnabled,
+  warmUp,
+  isSupported,
 };
